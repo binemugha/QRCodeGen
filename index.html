@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRCode Pro — Professional QR Code Generator</title>
+    <meta name="description" content="Generate professional QR codes for URLs, text, email, phone, WiFi, SMS and more. Free, fast, and customizable.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="brand">
+                <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <h1>QRCode <span>Pro</span></h1>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+        </header>
+
+        <main class="main">
+            <section class="hero">
+                <h2>Generate QR codes that just work</h2>
+                <p>Optimized for website URLs, with full support for text, email, phone, WiFi, SMS, and vCard.</p>
+            </section>
+
+            <div class="generator">
+                <div class="card input-card">
+                    <div class="tabs" id="typeTabs">
+                        <button class="tab active" data-type="url">URL</button>
+                        <button class="tab" data-type="text">Text</button>
+                        <button class="tab" data-type="email">Email</button>
+                        <button class="tab" data-type="phone">Phone</button>
+                        <button class="tab" data-type="wifi">WiFi</button>
+                        <button class="tab" data-type="sms">SMS</button>
+                        <button class="tab" data-type="vcard">vCard</button>
+                    </div>
+
+                    <form id="qrForm" class="form" autocomplete="off">
+                        <div class="field" id="urlField">
+                            <label for="urlInput">Website URL</label>
+                            <input type="url" id="urlInput" placeholder="https://example.com" required>
+                            <span class="hint">Tip: include https:// for best compatibility</span>
+                        </div>
+
+                        <div class="field hidden" id="textField">
+                            <label for="textInput">Plain Text</label>
+                            <textarea id="textInput" rows="4" placeholder="Enter any text..."></textarea>
+                        </div>
+
+                        <div class="field hidden" id="emailField">
+                            <label for="emailInput">Email address</label>
+                            <input type="email" id="emailInput" placeholder="someone@example.com">
+                            <label for="emailSubject" class="sub-label">Subject</label>
+                            <input type="text" id="emailSubject" placeholder="Subject">
+                            <label for="emailBody" class="sub-label">Body</label>
+                            <textarea id="emailBody" rows="3" placeholder="Message body"></textarea>
+                        </div>
+
+                        <div class="field hidden" id="phoneField">
+                            <label for="phoneInput">Phone number</label>
+                            <input type="tel" id="phoneInput" placeholder="+1 234 567 890">
+                        </div>
+
+                        <div class="field hidden" id="wifiField">
+                            <label for="wifiSsid">Network name (SSID)</label>
+                            <input type="text" id="wifiSsid" placeholder="MyWiFi">
+                            <label for="wifiPassword" class="sub-label">Password</label>
+                            <input type="text" id="wifiPassword" placeholder="WiFi password">
+                            <label for="wifiEncryption" class="sub-label">Security</label>
+                            <select id="wifiEncryption">
+                                <option value="WPA">WPA/WPA2</option>
+                                <option value="WEP">WEP</option>
+                                <option value="nopass">None</option>
+                            </select>
+                            <label class="checkbox">
+                                <input type="checkbox" id="wifiHidden">
+                                <span>Hidden network</span>
+                            </label>
+                        </div>
+
+                        <div class="field hidden" id="smsField">
+                            <label for="smsNumber">Phone number</label>
+                            <input type="tel" id="smsNumber" placeholder="+1 234 567 890">
+                            <label for="smsMessage" class="sub-label">Message</label>
+                            <textarea id="smsMessage" rows="3" placeholder="Your message"></textarea>
+                        </div>
+
+                        <div class="field hidden" id="vcardField">
+                            <label for="vcFirstName">First name</label>
+                            <input type="text" id="vcFirstName" placeholder="John">
+                            <label for="vcLastName" class="sub-label">Last name</label>
+                            <input type="text" id="vcLastName" placeholder="Doe">
+                            <label for="vcPhone" class="sub-label">Phone</label>
+                            <input type="tel" id="vcPhone" placeholder="+1 234 567 890">
+                            <label for="vcEmail" class="sub-label">Email</label>
+                            <input type="email" id="vcEmail" placeholder="john@example.com">
+                            <label for="vcOrg" class="sub-label">Organization</label>
+                            <input type="text" id="vcOrg" placeholder="Company Inc.">
+                            <label for="vcUrl" class="sub-label">Website</label>
+                            <input type="url" id="vcUrl" placeholder="https://example.com">
+                        </div>
+
+                        <div class="options">
+                            <div class="option">
+                                <label for="qrSize">Size</label>
+                                <select id="qrSize">
+                                    <option value="200">200 × 200 px</option>
+                                    <option value="400" selected>400 × 400 px</option>
+                                    <option value="600">600 × 600 px</option>
+                                    <option value="800">800 × 800 px</option>
+                                    <option value="1000">1000 × 1000 px</option>
+                                </select>
+                            </div>
+                            <div class="option">
+                                <label for="qrLevel">Error correction</label>
+                                <select id="qrLevel">
+                                    <option value="1">Low (L)</option>
+                                    <option value="0" selected>Medium (M)</option>
+                                    <option value="3">Quartile (Q)</option>
+                                    <option value="2">High (H)</option>
+                                </select>
+                            </div>
+                            <div class="option colors">
+                                <label>Colors</label>
+                                <div class="color-inputs">
+                                    <input type="color" id="qrDark" value="#0f172a" title="Foreground">
+                                    <input type="color" id="qrLight" value="#ffffff" title="Background">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Generate QR Code</button>
+                    </form>
+                </div>
+
+                <div class="card preview-card">
+                    <div class="preview-header">
+                        <h3>Preview</h3>
+                        <span class="status" id="statusBadge">Ready</span>
+                    </div>
+                    <div class="preview-area" id="previewArea">
+                        <div id="qrPlaceholder" class="qr-placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <p>Enter content and click generate</p>
+                        </div>
+                        <div id="qrCode"></div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn btn-secondary" id="downloadPng" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            PNG
+                        </button>
+                        <button class="btn btn-secondary" id="downloadSvg" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            SVG
+                        </button>
+                        <button class="btn btn-ghost" id="copyData" disabled>Copy data</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>QRCode Pro — generated locally in your browser. No data is sent to any server.</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
